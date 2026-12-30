@@ -1,0 +1,60 @@
+/* Scroll story on the home page. Without motion (or JavaScript) scenes are a plain stack of sections. */
+.story{position:relative;background:var(--blush)}
+.scene{position:relative;min-height:100svh;overflow:hidden;background:var(--bg);color:var(--fg);--u:min(1vw,1.7svh)}
+.big{position:absolute;inset:0;pointer-events:none;font:700 calc(var(--u)*25)/.8 Bodoni,Didot,serif;font-variation-settings:"opsz" 28;letter-spacing:-.03em;color:var(--word)}
+.big span{font-size:calc(var(--u)*var(--f,25));position:absolute;white-space:nowrap;will-change:transform}
+.big .l{left:3vw;top:15%}.big .r{right:3vw;bottom:13%}
+.fig{position:absolute;left:50%;top:54%;height:min(82svh,150vw);aspect-ratio:2/3;transform:translate(-50%,-50%)}
+.fig .move{position:absolute;inset:0;will-change:transform}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none}
+.say{position:absolute;left:var(--pad);bottom:11%;width:min(330px,26vw);display:grid;gap:14px;justify-items:start;z-index:3}
+.say h1,.say h2{font-size:clamp(1.6rem,2.5vw,2.3rem)}
+.say.right{left:auto;right:var(--pad);bottom:auto;top:20%}.say.right.first{top:auto;bottom:11%}
+.scene .btn{background:var(--fg);border-color:var(--fg);color:var(--bg)}.scene .btn:hover{opacity:.86}
+.scene .price{color:inherit;font-weight:600}
+
+/* the dress that comes apart */
+.part{position:absolute;inset:0;will-change:transform}
+.tagline{position:absolute;display:flex;align-items:center;gap:12px;font-weight:600;white-space:nowrap}
+.tagline::before{content:"";width:clamp(24px,6vw,90px);height:1px;background:currentColor}
+.tagline.a{left:78%;top:12%}.tagline.b{right:76%;top:34%;flex-direction:row-reverse}.tagline.c{left:92%;top:50%}
+#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+.motion .story{height:var(--len)}
+.motion .stage{position:sticky;top:var(--head);height:calc(100svh - var(--head));overflow:hidden;background:var(--blush)}
+.motion .scene{position:absolute;inset:0;min-height:0;background:none;visibility:hidden}
+.motion .scene.on{visibility:visible}
+html:not(.motion) #petals,html:not(.motion) .rail{display:none}
+.rail{position:absolute;right:14px;top:50%;translate:0 -50%;z-index:4;display:grid}
+.rail button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center;color:var(--ink-now,var(--ink))}
+.rail button::before{content:"";width:8px;height:8px;border:1px solid currentColor;border-radius:50%;transition:.25s}
+.rail [aria-current]::before{background:currentColor;transform:scale(1.4)}
+
+/* find your dress */
+.finder{position:relative;background:var(--tone,var(--blush));transition:background-color .7s;overflow:hidden;padding:32px 0 36px;text-align:center;touch-action:pan-y}
+.finder h2{font-size:clamp(2.2rem,4.6vw,4rem);font-weight:600}
+.ring{position:relative;height:min(52svh,560px);perspective:1200px;cursor:grab;user-select:none;margin-top:12px}.ring.drag{cursor:grabbing}
+.ring a{position:absolute;left:50%;top:50%;height:88%;aspect-ratio:2/3;transform:translate(-50%,-50%);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .45s;text-decoration:none;-webkit-user-drag:none}
+.ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s;pointer-events:none}
+.ring .cut{object-fit:contain;opacity:0}.ring .has.mid .cut{opacity:1}.ring .has.mid .pic{opacity:0}
+.ring a:not(.mid) .pic{box-shadow:0 14px 34px rgb(43 15 25/.16)}
+.pick{display:grid;justify-items:center;gap:12px;padding:14px var(--pad) 0}
+.pick h3{font:600 1.35rem/1.3 Hanken,sans-serif}.pick .row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.arrow{width:48px;height:48px;border:1px solid var(--ink);background:none;font-size:1.25rem}.arrow:hover{background:var(--ink);color:#fff}
+.pick .sizes span{background:#fff}
+
+.world{display:grid;grid-template-columns:1fr minmax(300px,440px);gap:32px clamp(32px,7vw,110px);align-items:center;background:var(--rasp);color:#fff;padding:clamp(44px,7vw,90px) var(--pad)}
+.world h2{font-size:clamp(2.2rem,5vw,4.2rem)}.world .dest{max-width:none}.world :focus-visible{outline-color:#fff}
+
+/* small touches on the grid */
+.motion .grid li{opacity:0;transform:translateY(36px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}.motion .grid li.in{opacity:1;transform:none}
+.card .ph{display:block;overflow:hidden;margin-bottom:12px;background:var(--blush)}.card .ph img{margin:0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.card:hover .ph img{transform:scale(1.05)}
+.turn{display:flex;gap:10px;justify-content:center;margin-top:18px}.pick form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:end}.pick legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:not(.motion) .tagline,html:not(.motion) .say.first{display:none}
+
+@media(max-width:760px){
+.big span{font-size:min(22vw,12svh)}.big .l{top:3%;left:4vw}.big .r{bottom:auto;top:calc(3% + min(19vw,10.4svh));right:4vw}
+.fig{height:min(46svh,125vw);top:51%}
+.say,.say.right,.say.right.first{left:var(--pad);right:52px;top:auto;bottom:4%;width:auto;gap:8px}.say h1,.say h2{font-size:1.5rem}.say p{font-size:.9375rem;line-height:1.4}.say .btn{padding:10px 20px}
+.tagline{font-size:.875rem;gap:6px}.tagline::before{width:18px}.tagline.a{left:70%}.tagline.b{right:68%}.tagline.c{left:62%;top:44%}
+.rail{right:4px}.ring{height:46svh}.world{grid-template-columns:1fr}}
