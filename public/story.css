@@ -1,5 +1,5 @@
 /* Scroll story on the home page. Without motion (or JavaScript) scenes are a plain stack of sections. */
-.story{position:relative;background:var(--blush)}
+.story{position:relative;background:var(--tint)}
 .scene{position:relative;min-height:100svh;overflow:hidden;background:var(--bg);color:var(--fg);--u:min(1vw,1.7svh)}
 .big{position:absolute;inset:0;pointer-events:none;font:700 calc(var(--u)*25)/.8 Bodoni,Didot,serif;font-variation-settings:"opsz" 28;letter-spacing:-.03em;color:var(--word)}
 .big span{font-size:calc(var(--u)*var(--f,25));position:absolute;white-space:nowrap;will-change:transform}
@@ -11,6 +11,7 @@
 .say h1,.say h2{font-size:clamp(1.6rem,2.5vw,2.3rem)}
 .say.right{left:auto;right:var(--pad);bottom:auto;top:20%}.say.right.first{top:auto;bottom:11%}
 .scene .btn{background:var(--fg);border-color:var(--fg);color:var(--bg)}.scene .btn:hover{opacity:.86}
+.scene :focus-visible{outline-color:currentColor}.scene .btn:focus-visible{outline-color:var(--fg)}
 .scene .price{color:inherit;font-weight:600}
 
 /* the dress that comes apart */
@@ -21,7 +22,7 @@
 #petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 
 .motion .story{height:var(--len)}
-.motion .stage{position:sticky;top:var(--head);height:calc(100svh - var(--head));overflow:hidden;background:var(--blush)}
+.motion .stage{position:sticky;top:var(--head);height:calc(100svh - var(--head));overflow:hidden;background:var(--tint)}
 .motion .scene{position:absolute;inset:0;min-height:0;background:none;visibility:hidden}
 .motion .scene.on{visibility:visible}
 html:not(.motion) #petals,html:not(.motion) .rail{display:none}
@@ -31,24 +32,24 @@ html:not(.motion) #petals,html:not(.motion) .rail{display:none}
 .rail [aria-current]::before{background:currentColor;transform:scale(1.4)}
 
 /* find your dress */
-.finder{position:relative;background:var(--tone,var(--blush));transition:background-color .7s;overflow:hidden;padding:32px 0 36px;text-align:center;touch-action:pan-y}
+.finder{position:relative;background:var(--tint);overflow:hidden;padding:32px 0 36px;text-align:center;touch-action:pan-y}
 .finder h2{font-size:clamp(2.2rem,4.6vw,4rem);font-weight:600}
 .ring{position:relative;height:min(52svh,560px);perspective:1200px;cursor:grab;user-select:none;margin-top:12px}.ring.drag{cursor:grabbing}
 .ring a{position:absolute;left:50%;top:50%;height:88%;aspect-ratio:2/3;transform:translate(-50%,-50%);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .45s;text-decoration:none;-webkit-user-drag:none}
 .ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s;pointer-events:none}
 .ring .cut{object-fit:contain;opacity:0}.ring .has.mid .cut{opacity:1}.ring .has.mid .pic{opacity:0}
-.ring a:not(.mid) .pic{box-shadow:0 14px 34px rgb(43 15 25/.16)}
+.ring a:not(.mid) .pic{box-shadow:0 14px 34px rgb(0 0 0/.16)}
 .pick{display:grid;justify-items:center;gap:12px;padding:14px var(--pad) 0}
 .pick h3{font:600 1.35rem/1.3 Hanken,sans-serif}.pick .row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 .arrow{width:48px;height:48px;border:1px solid var(--ink);background:none;font-size:1.25rem}.arrow:hover{background:var(--ink);color:#fff}
 .pick .sizes span{background:#fff}
 
-.world{display:grid;grid-template-columns:1fr minmax(300px,440px);gap:32px clamp(32px,7vw,110px);align-items:center;background:var(--rasp);color:#fff;padding:clamp(44px,7vw,90px) var(--pad)}
+.world{display:grid;grid-template-columns:1fr minmax(300px,440px);gap:32px clamp(32px,7vw,110px);align-items:center;background:var(--accent);color:#fff;padding:clamp(44px,7vw,90px) var(--pad)}
 .world h2{font-size:clamp(2.2rem,5vw,4.2rem)}.world .dest{max-width:none}.world :focus-visible{outline-color:#fff}
 
 /* small touches on the grid */
 .motion .grid li{opacity:0;transform:translateY(36px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}.motion .grid li.in{opacity:1;transform:none}
-.card .ph{display:block;overflow:hidden;margin-bottom:12px;background:var(--blush)}.card .ph img{margin:0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.card:hover .ph img{transform:scale(1.05)}
+.card .ph{display:block;overflow:hidden;margin-bottom:12px;background:var(--tint)}.card .ph img{margin:0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.card:hover .ph img{transform:scale(1.05)}
 .turn{display:flex;gap:10px;justify-content:center;margin-top:18px}.pick form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:end}.pick legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html:not(.motion) .tagline,html:not(.motion) .say.first{display:none}
 

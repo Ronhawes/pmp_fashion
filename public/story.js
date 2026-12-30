@@ -106,7 +106,7 @@
       c.style.opacity = a > 3.2 ? 0 : a > 2.2 ? .45 : 1; c.style.zIndex = 20 - Math.round(a * 2); c.style.pointerEvents = a > 3.2 ? 'none' : '';
       c.classList.toggle('mid', mid); c.tabIndex = d === 0 ? 0 : -1;
     });
-    const show = (n) => { at = (n + M) % M; lay(); finder.style.setProperty('--tone', cards[at].dataset.tone); panes.forEach((e, k) => { e.hidden = k !== at; }); };
+    const show = (n) => { at = (n + M) % M; lay(); panes.forEach((e, k) => { e.hidden = k !== at; }); };
     ring.addEventListener('pointerdown', (e) => { if (e.button) return; x0 = e.clientX; moved = 0; });
     addEventListener('pointermove', (e) => { if (x0 === null) return; moved = e.clientX - x0; if (Math.abs(moved) > 6) { ring.classList.add('drag'); lay(moved / (ring.clientHeight * .5)); } });
     const drop = () => { if (x0 === null) return; x0 = null; ring.classList.remove('drag'); show(at - Math.round(moved / (ring.clientHeight * .5) + Math.sign(moved) * (Math.abs(moved) > 40 ? .3 : 0))); };
